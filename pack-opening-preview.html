@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball Pack Opening</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a1a;
+    font-family: 'Arial Black', Arial, sans-serif;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  /* BACKGROUND */
+  .bg-glow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, #1a0533 0%, #0a0a1a 70%);
+    z-index: 0;
+  }
+  .particles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: float-up linear infinite;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+
+<style>
+  @keyframes float-up {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 1; }
+    100% { transform: translateY(-100px) translateX(40px); opacity: 0; }
+  }
+  /* MAIN CONTAINER */
+  .container {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 24px;
+  }
+  /* TITLE */
+  .title {
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    text-shadow: 0 0 20px #a855f7;
+  }
+  .brand {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 30px #a855f7, 0 0 60px #7c3aed;
+    letter-spacing: 2px;
+  }
+  /* PACK */
+  .pack-wrapper {
+    perspective: 1000px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pack {
+    width: 220px; height: 320px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.1s;
+    animation: pack-idle 3s ease-in-out infinite;
+  }
+  .pack:hover { animation: none; }
+  @keyframes pack-idle {
+    0%, 100% { transform: rotateY(-5deg) rotateX(2deg); }
+    50%       { transform: rotateY(5deg)  rotateX(-2deg); }
+  }
+  .pack-face {
+    width: 100%; height: 100%;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 40%, #a855f7 70%, #fbbf24 100%);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow:
+      0 0 40px rgba(168,85,247,0.8),
+      0 0 80px rgba(168,85,247,0.4),
+      inset 0 0 30px rgba(255,255,255,0.1);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .pack-face::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+    animation: shimmer 2.5s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%)  translateY(100%)  rotate(45deg); }
+  }
+</style>
+
+
+<style>
+  .pack-logo {
+    font-size: 48px;
+    filter: drop-shadow(0 0 10px #fbbf24);
+  }
+  .pack-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+  }
+  .pack-subtitle {
+    color: #fbbf24;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.9;
+  }
+  .pack-stars {
+    color: #fbbf24;
+    font-size: 20px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px #fbbf24;
+  }
+  .pack-ribbon {
+    position: absolute; top: 20px; right: -28px;
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 5px 35px;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  /* OPEN BUTTON */
+  .open-btn {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(168,85,247,0.6), 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+    animation: pulse-btn 2s ease-in-out infinite;
+  }
+  .open-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 50px rgba(168,85,247,0.9), 0 8px 30px rgba(0,0,0,0.5);
+    animation: none;
+  }
+  .open-btn:active { transform: scale(0.97); }
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 30px rgba(168,85,247,0.6), 0 4px 20px rgba(0,0,0,0.4); }
+    50%       { box-shadow: 0 0 50px rgba(168,85,247,0.9), 0 4px 20px rgba(0,0,0,0.4); }
+  }
+  .hint { color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 2px; }
+</style>
+
+
+<style>
+  /* OPENING ANIMATION OVERLAY */
+  .open-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: #0a0a1a;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+  }
+  .open-overlay.active { display: flex; }
+  .flash {
+    position: fixed; inset: 0; background: #fff; z-index: 200;
+    opacity: 0; pointer-events: none;
+    animation: flash-anim 0.5s ease forwards;
+  }
+  @keyframes flash-anim {
+    0%   { opacity: 0; }
+    30%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  /* CARDS GRID */
+  .cards-section {
+    display: none; position: relative; z-index: 10;
+    flex-direction: column; align-items: center; gap: 28px;
+  }
+  .cards-section.active { display: flex; }
+  .cards-grid {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 16px;
+    max-width: 700px;
+  }
+  .player-card {
+    width: 130px; height: 190px;
+    border-radius: 14px;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transform: translateY(60px) scale(0.7) rotateY(90deg);
+    opacity: 0;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    animation: none;
+  }
+  .player-card:hover {
+    transform: translateY(-8px) scale(1.08) !important;
+    z-index: 5;
+  }
+  .player-card.reveal {
+    animation: card-reveal 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes card-reveal {
+    0%   { transform: translateY(60px) scale(0.7) rotateY(90deg); opacity: 0; }
+    60%  { transform: translateY(-10px) scale(1.05) rotateY(-5deg); opacity: 1; }
+    100% { transform: translateY(0)    scale(1)    rotateY(0deg);   opacity: 1; }
+  }
+  /* CARD RARITIES */
+  .card-epic    { background: linear-gradient(160deg, #4c1d95, #7c3aed, #a855f7); border: 2px solid #a855f7; }
+  .card-rare    { background: linear-gradient(160deg, #1e3a5f, #1d4ed8, #3b82f6); border: 2px solid #60a5fa; }
+  .card-common  { background: linear-gradient(160deg, #1f2937, #374151, #4b5563); border: 2px solid #6b7280; }
+  .card-legend  { background: linear-gradient(160deg, #713f12, #d97706, #fbbf24); border: 2px solid #fbbf24; }
+  .card-glow-epic   { box-shadow: 0 0 30px rgba(168,85,247,0.8), 0 8px 30px rgba(0,0,0,0.6); }
+  .card-glow-rare   { box-shadow: 0 0 30px rgba(59,130,246,0.8), 0 8px 30px rgba(0,0,0,0.6); }
+  .card-glow-legend { box-shadow: 0 0 40px rgba(251,191,36,0.9), 0 8px 30px rgba(0,0,0,0.6); }
+  .card-glow-common { box-shadow: 0 0 15px rgba(107,114,128,0.5), 0 8px 30px rgba(0,0,0,0.6); }
+  .card-shine {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+    animation: card-shimmer 3s linear infinite;
+  }
+  @keyframes card-shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+  .card-rating {
+    position: absolute; top: 10px; left: 10px;
+    font-size: 24px; font-weight: 900; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    line-height: 1;
+  }
+  .card-pos {
+    position: absolute; top: 36px; left: 12px;
+    font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.8);
+    letter-spacing: 1px;
+  }
+  .card-flag {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 20px;
+  }
+  .card-avatar {
+    position: absolute; bottom: 44px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 52px; line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+  }
+  .card-name {
+    position: absolute; bottom: 18px; left: 0; right: 0;
+    text-align: center;
+    font-size: 10px; font-weight: 900;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .card-badge {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 8px; font-weight: 700;
+    letter-spacing: 1px; padding: 2px 8px;
+    border-radius: 20px; white-space: nowrap;
+  }
+  .badge-epic   { background: rgba(168,85,247,0.4); color: #e9d5ff; border: 1px solid #a855f7; }
+  .badge-rare   { background: rgba(59,130,246,0.4); color: #bfdbfe; border: 1px solid #3b82f6; }
+  .badge-legend { background: rgba(251,191,36,0.4); color: #fef3c7; border: 1px solid #fbbf24; }
+  .badge-common { background: rgba(107,114,128,0.3); color: #d1d5db; border: 1px solid #6b7280; }
+  /* AGAIN BUTTON */
+  .again-btn {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff; border: none;
+    padding: 14px 40px; border-radius: 50px;
+    font-size: 14px; font-weight: 900;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(16,185,129,0.5);
+    transition: all 0.2s;
+  }
+  .again-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 40px rgba(16,185,129,0.8); }
+  .result-title { color: #fbbf24; font-size: 22px; font-weight: 900; letter-spacing: 3px; text-shadow: 0 0 20px #fbbf24; }
+</style>
+
+
+<!-- PARTICLES -->
+<div class="bg-glow"></div>
+<div class="particles" id="particles"></div>
+
+<!-- MAIN SCREEN -->
+<div class="container" id="mainScreen">
+  <div class="title">eFootball 2025</div>
+  <div class="brand">⚽ PACK OPENING</div>
+
+  <div class="pack-wrapper" id="packWrapper">
+    <div class="pack" id="pack">
+      <div class="pack-face">
+        <div class="pack-ribbon">NEW</div>
+        <div class="pack-logo">🏆</div>
+        <div class="pack-title">PREMIUM</div>
+        <div class="pack-subtitle">LEGEND PACK</div>
+        <div class="pack-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn" onclick="startOpening()">
+    OCHISH
+  </button>
+  <div class="hint">Pack ustiga bosing yoki tugmani bosing</div>
+</div>
+
+<!-- FLASH EFFECT -->
+<div class="flash" id="flash" style="display:none"></div>
+
+<!-- CARDS SECTION -->
+<div class="cards-section" id="cardsSection">
+  <div class="result-title">🎉 NATIJA!</div>
+  <div class="cards-grid" id="cardsGrid"></div>
+  <button class="again-btn" onclick="resetGame()">↩ QAYTA OCHISH</button>
+</div>
+
+
+<script>
+// PARTICLES
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 25; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (4 + Math.random() * 6) + 's';
+  p.style.animationDelay = (Math.random() * 6) + 's';
+  p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+  const colors = ['#fbbf24','#a855f7','#60a5fa','#34d399','#f87171'];
+  p.style.background = colors[Math.floor(Math.random()*colors.length)];
+  particlesEl.appendChild(p);
+}
+
+// PACK HOVER 3D TILT
+const packEl = document.getElementById('pack');
+const packWrapper = document.getElementById('packWrapper');
+packWrapper.addEventListener('mousemove', (e) => {
+  const rect = packWrapper.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = (e.clientX - cx) / (rect.width / 2);
+  const dy = (e.clientY - cy) / (rect.height / 2);
+  packEl.style.transform = `rotateY(${dx * 20}deg) rotateX(${-dy * 15}deg)`;
+  packEl.style.animation = 'none';
+});
+packWrapper.addEventListener('mouseleave', () => {
+  packEl.style.transform = '';
+  packEl.style.animation = 'pack-idle 3s ease-in-out infinite';
+});
+packWrapper.addEventListener('click', startOpening);
+
+// PLAYERS DATA
+const players = [
+  { name: 'R. LEWANDOWSKI', rating: 97, pos: 'CF',  flag: '🇵🇱', avatar: '⚽', rarity: 'legend' },
+  { name: 'K. MBAPPÉ',      rating: 98, pos: 'SS',  flag: '🇫🇷', avatar: '⚡', rarity: 'legend' },
+  { name: 'V. VAN DIJK',    rating: 94, pos: 'CB',  flag: '🇳🇱', avatar: '🛡️', rarity: 'epic'   },
+  { name: 'T. KROOS',       rating: 93, pos: 'CMF', flag: '🇩🇪', avatar: '🎯', rarity: 'epic'   },
+  { name: 'B. SILVA',       rating: 92, pos: 'AMF', flag: '🇵🇹', avatar: '🌟', rarity: 'epic'   },
+  { name: 'M. SALAH',       rating: 92, pos: 'RWF', flag: '🇪🇬', avatar: '🔥', rarity: 'rare'   },
+  { name: 'J. BELLINGHAM',  rating: 91, pos: 'CMF', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', avatar: '💎', rarity: 'rare'   },
+  { name: 'A. HAKIMI',      rating: 88, pos: 'RB',  flag: '🇲🇦', avatar: '🏃', rarity: 'common' },
+  { name: 'D. UPAMECANO',   rating: 87, pos: 'CB',  flag: '🇫🇷', avatar: '💪', rarity: 'common' },
+  { name: 'F. VALVERDE',    rating: 90, pos: 'CMF', flag: '🇺🇾', avatar: '⚙️', rarity: 'rare'   },
+];
+
+function getRandomPlayers(count) {
+  const shuffled = [...players].sort(() => Math.random() - 0.5);
+  // Guarantee at least 1 legend or epic
+  const result = shuffled.slice(0, count);
+  const hasSpecial = result.some(p => p.rarity === 'legend' || p.rarity === 'epic');
+  if (!hasSpecial) {
+    result[0] = players.find(p => p.rarity === 'legend') || result[0];
+  }
+  return result;
+}
+
+function makeCard(player, index) {
+  const rarityClass = 'card-' + player.rarity;
+  const glowClass   = 'card-glow-' + player.rarity;
+  const badgeClass  = 'badge-' + player.rarity;
+  const label = { legend:'LEGEND', epic:'EPIC', rare:'RARE', common:'COMMON' }[player.rarity];
+
+  const card = document.createElement('div');
+  card.className = `player-card ${rarityClass} ${glowClass}`;
+  card.style.animationDelay = (index * 0.15) + 's';
+  card.innerHTML = `
+    <div class="card-shine"></div>
+    <div class="card-rating">${player.rating}</div>
+    <div class="card-pos">${player.pos}</div>
+    <div class="card-flag">${player.flag}</div>
+    <div class="card-avatar">${player.avatar}</div>
+    <div class="card-name">${player.name}</div>
+    <div class="card-badge ${badgeClass}">${label}</div>
+  `;
+  return card;
+}
+
+// OPENING LOGIC
+function startOpening() {
+  const mainScreen   = document.getElementById('mainScreen');
+  const cardsSection = document.getElementById('cardsSection');
+  const cardsGrid    = document.getElementById('cardsGrid');
+  const flash        = document.getElementById('flash');
+
+  // Flash
+  flash.style.display = 'block';
+  setTimeout(() => { flash.style.display = 'none'; }, 500);
+
+  // Hide main
+  mainScreen.style.display = 'none';
+
+  // Build cards
+  cardsGrid.innerHTML = '';
+  const selected = getRandomPlayers(5);
+  selected.forEach((player, i) => {
+    const card = makeCard(player, i);
+    cardsGrid.appendChild(card);
+  });
+
+  // Show cards section
+  cardsSection.classList.add('active');
+
+  // Trigger reveal animations
+  setTimeout(() => {
+    const cards = cardsGrid.querySelectorAll('.player-card');
+    cards.forEach((card, i) => {
+      setTimeout(() => {
+        card.classList.add('reveal');
+        // Sparkle for legend/epic
+        if (card.classList.contains('card-legend') || card.classList.contains('card-epic')) {
+          createSparkles(card);
+        }
+      }, i * 160);
+    });
+  }, 100);
+}
+
+function createSparkles(cardEl) {
+  const rect = cardEl.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div');
+    s.style.cssText = `
+      position:fixed;
+      width:6px; height:6px;
+      border-radius:50%;
+      background:${cardEl.classList.contains('card-legend') ? '#fbbf24' : '#a855f7'};
+      left:${rect.left + rect.width/2}px;
+      top:${rect.top + rect.height/2}px;
+      pointer-events:none;
+      z-index:999;
+      transition: all 0.8s ease-out;
+      opacity:1;
+    `;
+    document.body.appendChild(s);
+    requestAnimationFrame(() => {
+      const angle = (i / 12) * Math.PI * 2;
+      const dist  = 60 + Math.random() * 60;
+      s.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`;
+      s.style.opacity = '0';
+    });
+    setTimeout(() => s.remove(), 900);
+  }
+}
+
+function resetGame() {
+  const mainScreen   = document.getElementById('mainScreen');
+  const cardsSection = document.getElementById('cardsSection');
+  cardsSection.classList.remove('active');
+  mainScreen.style.display = 'flex';
+  const packEl = document.getElementById('pack');
+  packEl.style.animation = 'pack-idle 3s ease-in-out infinite';
+}
+</script>
+</body>
+</html>
